@@ -1,0 +1,13 @@
+{
+  "homepage": "https://www.curseforge.com/minecraft/mc-mods/serene-seasons-pams-harvestcraft-2-trees-compat",
+  "1.20.1": {
+    "1.0.0": "Initial 1.20.1 release.",
+    "1.0.1": "Fixed a crash on dedicated servers and updated Serene Seasons to 1.20.1-9.1.0.2.",
+    "1.1.0": "Fixed tree fruits growing out of season, including dispensers and automation. Replaced the obsolete SaplingGrowTreeEvent handler with a SaplingBlock.performBonemeal mixin. Added the missing pinenut fruit, sapling and item to the autumn tags. Reworked the season tags for realism and modernized the build.",
+    "1.1.1": "Added the built-in Forge update checker."
+  },
+  "promos": {
+    "1.20.1-latest": "1.1.1",
+    "1.20.1-recommended": "1.1.1"
+  }
+}

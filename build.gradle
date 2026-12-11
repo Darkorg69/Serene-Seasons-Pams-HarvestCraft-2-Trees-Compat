@@ -88,6 +88,7 @@ def expandProps = [
         credits                    : credits,
         displayURL                 : displayURL,
         issueTrackerURL            : issueTrackerURL,
+        updateJSONURL              : updateJSONURL,
         minecraft_version          : minecraft_version,
         minecraft_version_range    : minecraft_version_range,
         forge_loader_version_range : forge_loader_version_range,

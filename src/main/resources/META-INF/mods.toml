@@ -12,6 +12,7 @@ logoFile = "${mod_id}.png"
 credits = "${credits}"
 authors = "${authors}"
 description = '''${mod_description}'''
+updateJSONURL = "${updateJSONURL}"
 
 [[dependencies.${mod_id}]]
 modId = "forge"
