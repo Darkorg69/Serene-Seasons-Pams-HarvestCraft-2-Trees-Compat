@@ -4,7 +4,6 @@ import darkorg.sereneseasonsphc2trees.SereneSeasonsPHC2Trees;
 import net.minecraft.core.HolderLookup;
 import net.minecraft.data.PackOutput;
 import net.minecraft.data.tags.ItemTagsProvider;
-import net.minecraft.world.item.Item;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.level.block.Block;
 import net.minecraftforge.common.data.ExistingFileHelper;
@@ -22,98 +21,77 @@ public class ModItemTagsProvider extends ItemTagsProvider {
 
     @Override
     protected void addTags(@NotNull HolderLookup.Provider pProvider) {
-        autumn(almonditem.get(),
+        tag(ModTags.Items.AUTUMN_CROPS).add(
+                acornitem.get(),
+                almonditem.get(),
+                breadfruititem.get(),
                 candlenutitem.get(),
                 chestnutitem.get(),
                 dateitem.get(),
+                dragonfruititem.get(),
                 figitem.get(),
+                guavaitem.get(),
                 hazelnutitem.get(),
                 jackfruititem.get(),
+                nutmegitem.get(),
                 oliveitem.get(),
+                passionfruititem.get(),
+                pawpawitem.get(),
+                pearitem.get(),
                 pecanitem.get(),
+                peppercornitem.get(),
                 persimmonitem.get(),
                 pinenutitem.get(),
-                //pinyonitem.get(),
+                pistachioitem.get(),
                 pomegranateitem.get(),
                 rambutanitem.get(),
                 soursopitem.get(),
                 starfruititem.get(),
                 walnutitem.get());
-
-        spring(breadfruititem.get(),
+        tag(ModTags.Items.SPRING_CROPS).add(
+                cashewitem.get(),
+                cherryitem.get(),
                 grapefruititem.get(),
-                guavaitem.get(),
                 lemonitem.get(),
-                //mesquiteitem.get(),
+                maplesyrupitem.get(),
                 orangeitem.get(),
+                peppercornitem.get(),
                 tamarinditem.get());
-
-        summer(acornitem.get(),
+        tag(ModTags.Items.SUMMER_CROPS).add(
                 Items.APPLE,
                 almonditem.get(),
                 apricotitem.get(),
                 avocadoitem.get(),
-                candlenutitem.get(),
+                breadfruititem.get(),
                 cherryitem.get(),
-                chestnutitem.get(),
+                cinnamonitem.get(),
                 dragonfruititem.get(),
                 durianitem.get(),
                 figitem.get(),
                 gooseberryitem.get(),
+                guavaitem.get(),
                 jackfruititem.get(),
                 limeitem.get(),
                 lycheeitem.get(),
                 mangoitem.get(),
-                //mesquiteitem.get(),
                 nutmegitem.get(),
                 passionfruititem.get(),
                 pawpawitem.get(),
                 peachitem.get(),
                 pearitem.get(),
-                peppercornitem.get(),
                 pistachioitem.get(),
                 plumitem.get(),
                 rambutanitem.get(),
-                tamarinditem.get(),
-                walnutitem.get());
-
-        winter(cashewitem.get(),
+                tamarinditem.get());
+        tag(ModTags.Items.WINTER_CROPS).add(
                 dateitem.get(),
+                grapefruititem.get(),
                 lemonitem.get(),
                 orangeitem.get(),
-                persimmonitem.get(),
-                pomegranateitem.get(),
                 vanillabeanitem.get());
-
-        yearRound(bananaitem.get(),
-                cinnamonitem.get(),
+        tag(ModTags.Items.YEAR_ROUND_CROPS).add(
+                bananaitem.get(),
                 coconutitem.get(),
-                //eucalyptusitem.get(),
-                //latexitem.get(),
-                maplesyrupitem.get(),
                 papayaitem.get());
-    }
-
-    private void autumn(Item... pToAdd) {
-        tag(ModTags.Items.AUTUMN_CROPS).add(pToAdd);
-    }
-
-    private void spring(Item... pToAdd) {
-        tag(ModTags.Items.SPRING_CROPS).add(pToAdd);
-    }
-
-    private void summer(Item... pToAdd) {
-        tag(ModTags.Items.SUMMER_CROPS).add(pToAdd);
-    }
-
-    private void winter(Item... pToAdd) {
-        tag(ModTags.Items.WINTER_CROPS).add(pToAdd);
-    }
-
-    private void yearRound(Item... pToAdd) {
-        autumn(pToAdd);
-        spring(pToAdd);
-        summer(pToAdd);
-        winter(pToAdd);
     }
 }

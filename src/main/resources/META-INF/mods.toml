@@ -1,27 +1,42 @@
 modLoader = "javafml"
-loaderVersion = "[47,)"
-license = "MIT License"
-issueTrackerURL = "https://github.com/darkorg69/serene-seasons-pams-harvestcraft-2-trees-compat/issues"
-[[mods]]
-modId = "sereneseasonsphc2trees"
-version = "${file.jarVersion}"
-displayName = "Serene Seasons - Pam's HarvestCraft 2 - Trees Compat"
-displayURL = "https://www.curseforge.com/minecraft/mc-mods/serene-seasons-pams-harvestcraft-2-trees-compat"
-logoFile = "sereneseasonsphc2trees.png"
-credits = "Thanks for this mod goes to Java and the Forge Team."
-authors = "Darkorg"
-description = '''Grow your fruit trees in their respective seasons!'''
+loaderVersion = "${forge_loader_version_range}"
+license = "${license}"
+issueTrackerURL = "${issueTrackerURL}"
 
-[[dependencies.sereneseasonsphc2trees]]
-modId = "sereneseasons"
+[[mods]]
+modId = "${mod_id}"
+version = "${mod_version}"
+displayName = "${mod_name}"
+displayURL = "${displayURL}"
+logoFile = "${mod_id}.png"
+credits = "${credits}"
+authors = "${authors}"
+description = '''${mod_description}'''
+
+[[dependencies.${mod_id}]]
+modId = "forge"
 mandatory = true
-versionRange = "[1.20.1-9.1.0.2,)"
+versionRange = "${forge_loader_version_range}"
 ordering = "NONE"
 side = "BOTH"
 
-[[dependencies.sereneseasonsphc2trees]]
+[[dependencies.${mod_id}]]
+modId = "minecraft"
+mandatory = true
+versionRange = "${minecraft_version_range}"
+ordering = "NONE"
+side = "BOTH"
+
+[[dependencies.${mod_id}]]
+modId = "sereneseasons"
+mandatory = true
+versionRange = "${sereneseasons_version_range}"
+ordering = "NONE"
+side = "BOTH"
+
+[[dependencies.${mod_id}]]
 modId = "pamhc2trees"
 mandatory = true
-versionRange = "[1.0.2,)"
+versionRange = "${pamhc2trees_version_range}"
 ordering = "NONE"
 side = "BOTH"

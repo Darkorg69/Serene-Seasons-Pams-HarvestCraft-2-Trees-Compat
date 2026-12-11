@@ -4,40 +4,39 @@ import com.pam.pamhc2trees.blocks.BlockPamFruit;
 import net.minecraft.core.BlockPos;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.util.RandomSource;
+import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.state.BlockState;
-import net.minecraft.world.level.block.state.properties.IntegerProperty;
-import net.minecraftforge.common.ForgeHooks;
-import org.spongepowered.asm.mixin.Final;
 import org.spongepowered.asm.mixin.Mixin;
-import org.spongepowered.asm.mixin.Shadow;
 import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
+import sereneseasons.season.SeasonalCropGrowthHandler;
 
 @Mixin(BlockPamFruit.class)
 public abstract class MixinBlockPamFruit {
-    @Shadow
-    @Final
-    public static IntegerProperty AGE;
+    /**
+     * Runs Serene Seasons' own crop gate before Pam's natural random-tick growth.
+     */
+    @Inject(method = "randomTick", at = @At("HEAD"), cancellable = true)
+    private void sereneseasonsphc2trees$gateRandomTick(BlockState pState, ServerLevel pLevel, BlockPos pPos, RandomSource pRandom, CallbackInfo pCallbackInfo) {
+        SeasonalCropGrowthHandler.onCropGrowth(pLevel, pPos, pState, pCallbackInfo);
+    }
 
-    @Inject(at = @At(value = "HEAD"), method = "randomTick", cancellable = true)
-    protected void randomTick(BlockState pState, ServerLevel pLevel, BlockPos pPos, RandomSource pRandom, CallbackInfo pCallbackInfo) {
-        if (!pLevel.isAreaLoaded(pPos, 1)) {
-            return;
+    /**
+     * Vanilla bone meal calls performBonemeal directly. Serene Seasons only gates the
+     * player interaction event, so dispensers and automation would otherwise grow fruit
+     * out of season. Gate the growth itself.
+     */
+    @Inject(method = "performBonemeal", at = @At("HEAD"), cancellable = true)
+    private void sereneseasonsphc2trees$gateBonemeal(ServerLevel pLevel, RandomSource pRandom, BlockPos pPos, BlockState pState, CallbackInfo pCallbackInfo) {
+        cancelIfOutOfSeason(pLevel, pPos, pState, pCallbackInfo);
+    }
+
+    private static void cancelIfOutOfSeason(Level pLevel, BlockPos pPos, BlockState pState, CallbackInfo pCallbackInfo) {
+        CallbackInfo gate = new CallbackInfo("sereneseasonsphc2trees$bonemeal", true);
+        SeasonalCropGrowthHandler.onCropGrowth(pLevel, pPos, pState, gate);
+        if (gate.isCancelled()) {
+            pCallbackInfo.cancel();
         }
-
-        if (!pState.canSurvive(pLevel, pPos)) {
-            pLevel.destroyBlock(pPos, true);
-        }
-
-        if (pLevel.getRawBrightness(pPos, 0) >= 9) {
-            int i = pState.getValue(AGE);
-
-            if (ForgeHooks.onCropsGrowPre(pLevel, pPos, pState, i < 7 && pRandom.nextInt(5) == 0)) {
-                pLevel.setBlock(pPos, pState.setValue(AGE, i + 1), 2);
-                ForgeHooks.onCropsGrowPost(pLevel, pPos, pState);
-            }
-        }
-        pCallbackInfo.cancel();
     }
 }

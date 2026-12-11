@@ -4,7 +4,9 @@
   "package": "darkorg.sereneseasonsphc2trees.mixin",
   "compatibilityLevel": "JAVA_17",
   "mixins": [
-    "MixinBlockPamFruit"
+    "MixinBlockPamFruit",
+    "MixinBlockPamLogFruit",
+    "MixinSaplingBlock"
   ],
   "injectors": {
     "defaultRequire": 1
